@@ -3,7 +3,7 @@ jobs:
   shots:
     runs_on: macos-medium
     env:
-      APP_URL: https://expo.dev/artifacts/eas/2hNTd-RTbDekMADyou7wEyYSmOEAEhpxF7r7lB-p9qc.tar.gz
+      APP_URL: https://expo.dev/artifacts/eas/TqvQjs4HrW5Cwh3OIFBys5AoNU3jJxYApa5NesWU-yI.tar.gz
     steps:
       - uses: eas/checkout
       - name: Play the first case in both languages

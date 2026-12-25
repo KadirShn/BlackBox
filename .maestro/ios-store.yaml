@@ -79,3 +79,22 @@ appId: com.kadirshn.blackbox
 - tapOn: ${CASES}
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: shots/02-cases
+# Extra screens, checked for layout only.
+- tapOn: { text: ".*${CASE}.*", optional: true }
+- waitForAnimationToEnd: { timeout: 2000 }
+- scrollUntilVisible: { element: { text: "${START}" }, optional: true }
+- tapOn: { text: "${START}", optional: true }
+- waitForAnimationToEnd: { timeout: 2000 }
+- scrollUntilVisible: { element: { text: "${TIMELINE}" }, optional: true }
+- tapOn: { text: "${TIMELINE}", optional: true }
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: { text: "${HINT}", optional: true }
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/20-hint
+- launchApp: { stopApp: true }
+- extendedWaitUntil: { visible: "${CASES}", timeout: 30000 }
+- takeScreenshot: shots/21-relaunch
+- scrollUntilVisible: { element: { text: "${SETTINGS}" }, optional: true }
+- tapOn: { text: "${SETTINGS}", optional: true }
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/22-settings

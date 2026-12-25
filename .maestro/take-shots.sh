@@ -12,10 +12,10 @@ xcrun simctl list devices available | grep "$UDID"
 fail=0
 for lang in en tr; do
   if [ $lang = tr ]; then
-    set -- -e "CASES=Vaka arşivini aç" -e "CASE=Kayıp 11 Dakika" -e "START=İncelemeyi başlat" -e "DISPATCH=Görev Mesajı" -e "TICKET=Bakım Talebi" -e "EVENT=Bakım Modu Olayı" -e "FLIGHT=Uçuş Kaydı" -e "DESK=Delil Masası" -e "TIMELINE=Zaman Çizelgesi" -e "DOWN=aşağı taşı" -e "UP=yukarı taşı" -e "CHECK=Sırayı kontrol et" -e "RETURN=Delil masasına dön" -e "PREPARE=Raporu hazırla" -e "HYPOTHESIS=Planlı bakım modu" -e "SUBMIT=Raporu gönder" -e "CLOSED=DOSYA KAPANDI"
+    set -- -e "CASES=Vaka arşivini aç" -e "CASE=Kayıp 11 Dakika" -e "START=İncelemeyi başlat" -e "DISPATCH=Görev Mesajı" -e "TICKET=Bakım Talebi" -e "EVENT=Bakım Modu Olayı" -e "FLIGHT=Uçuş Kaydı" -e "DESK=Delil Masası" -e "TIMELINE=Zaman Çizelgesi" -e "DOWN=aşağı taşı" -e "UP=yukarı taşı" -e "CHECK=Sırayı kontrol et" -e "RETURN=Delil masasına dön" -e "PREPARE=Raporu hazırla" -e "HYPOTHESIS=Planlı bakım modu" -e "SUBMIT=Raporu gönder" -e "CLOSED=DOSYA KAPANDI" -e "HINT=İpucu" -e "SETTINGS=Ayarlar"
     region=tr_TR
   else
-    set -- -e "CASES=Open case archive" -e "CASE=The Missing 11 Minutes" -e "START=Start investigation" -e "DISPATCH=Dispatch Message" -e "TICKET=Maintenance Request" -e "EVENT=Maintenance Mode Event" -e "FLIGHT=Flight Log" -e "DESK=Evidence Desk" -e "TIMELINE=Timeline" -e "DOWN=move down" -e "UP=move up" -e "CHECK=Check order" -e "RETURN=Return to evidence desk" -e "PREPARE=Prepare report" -e "HYPOTHESIS=Scheduled maintenance mode" -e "SUBMIT=Submit report" -e "CLOSED=CASE CLOSED"
+    set -- -e "CASES=Open case archive" -e "CASE=The Missing 11 Minutes" -e "START=Start investigation" -e "DISPATCH=Dispatch Message" -e "TICKET=Maintenance Request" -e "EVENT=Maintenance Mode Event" -e "FLIGHT=Flight Log" -e "DESK=Evidence Desk" -e "TIMELINE=Timeline" -e "DOWN=move down" -e "UP=move up" -e "CHECK=Check order" -e "RETURN=Return to evidence desk" -e "PREPARE=Prepare report" -e "HYPOTHESIS=Scheduled maintenance mode" -e "SUBMIT=Submit report" -e "CLOSED=CASE CLOSED" -e "HINT=Hint" -e "SETTINGS=Settings"
     region=en_US
   fi
   xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b >/dev/null
