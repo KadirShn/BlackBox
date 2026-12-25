@@ -8,7 +8,7 @@ appId: com.kadirshn.blackbox
     timeout: 90000
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: shots/01-home
-- scrollUntilVisible: { element: { text: "${CASES}" }, centerElement: true }
+- scrollUntilVisible: { element: { text: "${CASES}" } }
 - tapOn: ${CASES}
 - tapOn: ".*${CASE}.*"
 - extendedWaitUntil: { visible: "${START}", timeout: 15000 }
@@ -22,17 +22,17 @@ appId: com.kadirshn.blackbox
 - takeScreenshot: shots/08-evidence
 - tapOn: { point: "8%,9%" }
 - waitForAnimationToEnd: { timeout: 2000 }
-- scrollUntilVisible: { element: { text: ".*${TICKET}.*" }, centerElement: true }
+- scrollUntilVisible: { element: { text: ".*${TICKET}.*" } }
 - tapOn: ".*${TICKET}.*"
 - waitForAnimationToEnd: { timeout: 2000 }
 - tapOn: { point: "8%,9%" }
 - waitForAnimationToEnd: { timeout: 2000 }
-- scrollUntilVisible: { element: { text: ".*${EVENT}.*" }, centerElement: true }
+- scrollUntilVisible: { element: { text: ".*${EVENT}.*" } }
 - tapOn: ".*${EVENT}.*"
 - waitForAnimationToEnd: { timeout: 2000 }
 - tapOn: { point: "8%,9%" }
 - waitForAnimationToEnd: { timeout: 2000 }
-- scrollUntilVisible: { element: { text: ".*${FLIGHT}.*" }, centerElement: true }
+- scrollUntilVisible: { element: { text: ".*${FLIGHT}.*" } }
 - tapOn: ".*${FLIGHT}.*"
 - waitForAnimationToEnd: { timeout: 2000 }
 - tapOn: { point: "8%,9%" }
@@ -40,7 +40,7 @@ appId: com.kadirshn.blackbox
 - scrollUntilVisible: { element: { text: "${DESK}" }, direction: UP }
 - waitForAnimationToEnd: { timeout: 2000 }
 - takeScreenshot: shots/04-desk
-- scrollUntilVisible: { element: { text: "${TIMELINE}" }, centerElement: true }
+- scrollUntilVisible: { element: { text: "${TIMELINE}" } }
 - tapOn: ${TIMELINE}
 - extendedWaitUntil: { visible: "${FLIGHT} ${DOWN}", timeout: 15000 }
 - waitForAnimationToEnd: { timeout: 2000 }
@@ -62,9 +62,9 @@ appId: com.kadirshn.blackbox
 - tapOn: ".*${HYPOTHESIS}.*"
 - waitForAnimationToEnd: { timeout: 2000 }
 - takeScreenshot: shots/06-report
-- scrollUntilVisible: { element: { text: ".*${TICKET}.*" }, centerElement: true }
+- scrollUntilVisible: { element: { text: ".*${TICKET}.*" } }
 - tapOn: ".*${TICKET}.*"
-- scrollUntilVisible: { element: { text: ".*${FLIGHT}.*" }, centerElement: true }
+- scrollUntilVisible: { element: { text: ".*${FLIGHT}.*" } }
 - tapOn: ".*${FLIGHT}.*"
 - scrollUntilVisible: { element: { text: "${SUBMIT}" } }
 - takeScreenshot: shots/06-report-evidence
@@ -75,7 +75,7 @@ appId: com.kadirshn.blackbox
 - tapOn: { point: "8%,9%" }
 - waitForAnimationToEnd: { timeout: 2000 }
 - takeScreenshot: shots/10-home-after
-- scrollUntilVisible: { element: { text: "${CASES}" }, centerElement: true }
+- scrollUntilVisible: { element: { text: "${CASES}" } }
 - tapOn: ${CASES}
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: shots/02-cases
