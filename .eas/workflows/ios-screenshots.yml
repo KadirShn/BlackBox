@@ -1,0 +1,16 @@
+name: iOS store screenshots
+jobs:
+  shots:
+    runs_on: macos-medium
+    env:
+      APP_URL: https://expo.dev/artifacts/eas/2hNTd-RTbDekMADyou7wEyYSmOEAEhpxF7r7lB-p9qc.tar.gz
+    steps:
+      - uses: eas/checkout
+      - name: Play the first case in both languages
+        run: bash .maestro/take-shots.sh "$PWD/ios-shots"
+      - uses: eas/upload_artifact
+        if: ${{ always() }}
+        with:
+          name: ios-shots
+          path: ios-shots
+          ignore_error: true
