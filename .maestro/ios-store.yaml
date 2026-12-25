@@ -1,0 +1,81 @@
+# Plays the first case from start to finish and takes the App Store screenshots.
+appId: com.kadirshn.blackbox
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: ${CASES}
+    timeout: 90000
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: shots/01-home
+- scrollUntilVisible: { element: { text: "${CASES}" }, centerElement: true }
+- tapOn: ${CASES}
+- tapOn: ".*${CASE}.*"
+- extendedWaitUntil: { visible: "${START}", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/03-briefing
+- scrollUntilVisible: { element: { text: "${START}" } }
+- tapOn: ${START}
+- extendedWaitUntil: { visible: ".*${DISPATCH}.*", timeout: 15000 }
+- tapOn: ".*${DISPATCH}.*"
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/08-evidence
+- tapOn: { point: "8%,9%" }
+- waitForAnimationToEnd: { timeout: 2000 }
+- scrollUntilVisible: { element: { text: ".*${TICKET}.*" }, centerElement: true }
+- tapOn: ".*${TICKET}.*"
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: { point: "8%,9%" }
+- waitForAnimationToEnd: { timeout: 2000 }
+- scrollUntilVisible: { element: { text: ".*${EVENT}.*" }, centerElement: true }
+- tapOn: ".*${EVENT}.*"
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: { point: "8%,9%" }
+- waitForAnimationToEnd: { timeout: 2000 }
+- scrollUntilVisible: { element: { text: ".*${FLIGHT}.*" }, centerElement: true }
+- tapOn: ".*${FLIGHT}.*"
+- waitForAnimationToEnd: { timeout: 2000 }
+- tapOn: { point: "8%,9%" }
+- waitForAnimationToEnd: { timeout: 2000 }
+- scrollUntilVisible: { element: { text: "${DESK}" }, direction: UP }
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/04-desk
+- scrollUntilVisible: { element: { text: "${TIMELINE}" }, centerElement: true }
+- tapOn: ${TIMELINE}
+- extendedWaitUntil: { visible: "${FLIGHT} ${DOWN}", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/05-timeline
+- tapOn: "${FLIGHT} ${DOWN}"
+- tapOn: "${FLIGHT} ${DOWN}"
+- tapOn: "${FLIGHT} ${DOWN}"
+- tapOn: "${TICKET} ${UP}"
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/05-timeline-ordered
+- scrollUntilVisible: { element: { text: "${CHECK}" } }
+- tapOn: ${CHECK}
+- scrollUntilVisible: { element: { text: "${RETURN}" } }
+- takeScreenshot: shots/09-solved
+- tapOn: ${RETURN}
+- scrollUntilVisible: { element: { text: "${PREPARE}" } }
+- tapOn: ${PREPARE}
+- extendedWaitUntil: { visible: ".*${HYPOTHESIS}.*", timeout: 15000 }
+- tapOn: ".*${HYPOTHESIS}.*"
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/06-report
+- scrollUntilVisible: { element: { text: ".*${TICKET}.*" }, centerElement: true }
+- tapOn: ".*${TICKET}.*"
+- scrollUntilVisible: { element: { text: ".*${FLIGHT}.*" }, centerElement: true }
+- tapOn: ".*${FLIGHT}.*"
+- scrollUntilVisible: { element: { text: "${SUBMIT}" } }
+- takeScreenshot: shots/06-report-evidence
+- tapOn: ${SUBMIT}
+- extendedWaitUntil: { visible: "${CLOSED}", timeout: 20000 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: shots/07-result
+- tapOn: { point: "8%,9%" }
+- waitForAnimationToEnd: { timeout: 2000 }
+- takeScreenshot: shots/10-home-after
+- scrollUntilVisible: { element: { text: "${CASES}" }, centerElement: true }
+- tapOn: ${CASES}
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: shots/02-cases

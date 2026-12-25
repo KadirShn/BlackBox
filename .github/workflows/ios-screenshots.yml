@@ -1,0 +1,60 @@
+name: iOS store screenshots
+on:
+  push:
+    branches: [ci/ios-screenshots]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, tr]
+    env:
+      APP_URL: https://expo.dev/artifacts/eas/2hNTd-RTbDekMADyou7wEyYSmOEAEhpxF7r7lB-p9qc.tar.gz
+      MAESTRO_CLI_NO_ANALYTICS: "1"
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Boot simulator and install the app
+        run: |
+          (curl -fsSL "https://get.maestro.mobile.dev" | bash) > maestro-install.log 2>&1 &
+          curl -fsSL -o app.tar.gz "$APP_URL" && mkdir app && tar -xzf app.tar.gz -C app
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro Max" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl list devices available | grep "$UDID"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          if [ "${{ matrix.lang }}" = tr ]; then L=tr; R=tr_TR; else L=en; R=en_US; fi
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array "$L"
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale -string "$R"
+          xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl install "$UDID" "$(find app -maxdepth 2 -name '*.app' | head -1)"
+          wait; tail -2 maestro-install.log
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Play the first case
+        run: |
+          mkdir -p shots
+          if [ "${{ matrix.lang }}" = tr ]; then
+            set -- -e "CASES=Vaka arşivini aç" -e "CASE=Kayıp 11 Dakika" -e "START=İncelemeyi başlat" -e "DISPATCH=Görev Mesajı" -e "TICKET=Bakım Talebi" -e "EVENT=Bakım Modu Olayı" -e "FLIGHT=Uçuş Kaydı" -e "DESK=Delil Masası" -e "TIMELINE=Zaman Çizelgesi" -e "DOWN=aşağı taşı" -e "UP=yukarı taşı" -e "CHECK=Sırayı kontrol et" -e "RETURN=Delil masasına dön" -e "PREPARE=Raporu hazırla" -e "HYPOTHESIS=Planlı bakım modu" -e "SUBMIT=Raporu gönder" -e "CLOSED=DOSYA KAPANDI"
+          else
+            set -- -e "CASES=Open case archive" -e "CASE=The Missing 11 Minutes" -e "START=Start investigation" -e "DISPATCH=Dispatch Message" -e "TICKET=Maintenance Request" -e "EVENT=Maintenance Mode Event" -e "FLIGHT=Flight Log" -e "DESK=Evidence Desk" -e "TIMELINE=Timeline" -e "DOWN=move down" -e "UP=move up" -e "CHECK=Check order" -e "RETURN=Return to evidence desk" -e "PREPARE=Prepare report" -e "HYPOTHESIS=Scheduled maintenance mode" -e "SUBMIT=Submit report" -e "CLOSED=CASE CLOSED"
+          fi
+          maestro --device "$UDID" test "$@" --debug-output debug .maestro/ios-store.yaml
+      - name: Capture the final screen and app log
+        if: always()
+        run: |
+          mkdir -p shots; xcrun simctl io "$UDID" screenshot shots/zz-final.png || true
+          xcrun simctl spawn "$UDID" log show --last 10m --style compact --predicate 'process == "BlackBoxIncidentInvestigator" AND messageType >= error' | tail -80 > shots/app-errors.log || true
+          ls -la shots; sips -g pixelWidth -g pixelHeight shots/*.png | head -6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.lang }}
+          path: |
+            shots
+            debug
