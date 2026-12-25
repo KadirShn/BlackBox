@@ -49,7 +49,7 @@ def render(raw: Path, lines) -> Image.Image:
     draw = ImageDraw.Draw(canvas)
     font = fit_font(draw, lines, width - 120)
     for index, (line, color) in enumerate(zip(lines, (TEXT, ACCENT))):
-        draw.text((width / 2, 170 + index * 132), line, font=font, fill=color, anchor="mt")
+        draw.text((width / 2, 260 + index * 136), line, font=font, fill=color, anchor="ms")
 
     shot = Image.open(raw).convert("RGB")
     phone_width = 1060
