@@ -14,7 +14,7 @@ import { useFeedback } from '@/features/feedback/useFeedback';
 import { useActiveSession } from '@/features/session/useActiveSession';
 import { useSessionStore } from '@/stores/useSessionStore';
 import { getTextScale, useSettingsStore } from '@/stores/useSettingsStore';
-import { colors, layout, radii, spacing, typography } from '@/theme/tokens';
+import { colors, layout, radii, spacing, typography, monospaceFont } from '@/theme/tokens';
 
 export function CodeEntryPuzzleScreen({ caseId, puzzleId }: { caseId: string; puzzleId: string }) {
   const router = useRouter();
@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.sm,
     backgroundColor: colors.background.primary,
     color: colors.accent.primary,
-    fontFamily: 'monospace',
+    fontFamily: monospaceFont,
     fontSize: 24,
     letterSpacing: 6,
     textAlign: 'center',

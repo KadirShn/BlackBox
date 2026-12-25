@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export const colors = {
   background: {
     primary: '#070B12',
@@ -43,6 +45,9 @@ export const spacing = {
   xxl: 32,
 } as const;
 
+/** iOS has no family named "monospace". */
+export const monospaceFont = Platform.select({ ios: 'Menlo', default: 'monospace' });
+
 export const typography = {
   display: { fontSize: 38, lineHeight: 44, fontWeight: '800' as const },
   screenTitle: { fontSize: 28, lineHeight: 34, fontWeight: '800' as const },
@@ -50,7 +55,7 @@ export const typography = {
   body: { fontSize: 16, lineHeight: 24, fontWeight: '400' as const },
   caption: { fontSize: 13, lineHeight: 18, fontWeight: '500' as const },
   button: { fontSize: 16, lineHeight: 20, fontWeight: '700' as const },
-  log: { fontSize: 14, lineHeight: 20, fontFamily: 'monospace' },
+  log: { fontSize: 14, lineHeight: 20, fontFamily: monospaceFont },
 } as const;
 
 export const radii = {
