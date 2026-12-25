@@ -1,6 +1,6 @@
 # Black Box: Incident Investigator — Gizlilik Politikası
 
-Son güncelleme: 21 Ağustos 2026
+Son güncelleme: 25 Aralık 2026
 
 Black Box: Incident Investigator çevrimdışı öncelikli, reklamsız bir mobil oyundur. Uygulama
 hesap oluşturmaz ve geliştiriciye oyuncu verisi gönderen bir backend, reklam, analytics veya crash
@@ -16,8 +16,8 @@ taraflarla paylaşmaz.
 
 Vaka ilerlemesi, aktif oyun oturumu, başarımlar ve dil/erişilebilirlik ayarları yalnızca
 uygulamanın cihazdaki yerel SQLite veritabanında tutulur. Bu veriler geliştiricinin sunucularına
-aktarılmaz. Android ayarlarından uygulama verisini temizlemek veya uygulamayı kaldırmak bu yerel
-verileri silebilir.
+aktarılmaz. Uygulamayı kaldırmak (Android'de ayrıca ayarlardan uygulama verisini temizlemek) bu
+yerel verileri siler.
 
 ## İzinler ve ağ erişimi
 
@@ -33,11 +33,12 @@ veri toplamaz.
 ## Değişiklikler ve iletişim
 
 Yeni bir veri toplama, reklam, hesap, analytics veya crash raporlama özelliği eklenirse bu politika
-ve Google Play Data Safety beyanı yayınlanmadan önce güncellenir. Gizlilik soruları için Google
-Play mağaza sayfasındaki doğrulanmış geliştirici iletişim kanalı kullanılabilir.
+ve mağazalardaki gizlilik beyanları (Google Play Data Safety, App Store App Privacy) yayınlanmadan
+önce güncellenir. Gizlilik soruları için uygulamanın mağaza sayfasındaki geliştirici iletişim
+kanalı kullanılabilir.
 
 Herkese açık politika adresi:
 
 `https://blackboxkdr.expo.app/privacy`
 
-Bu HTTPS adresi Play Console'daki **Privacy policy** alanına girilmelidir.
+Bu HTTPS adresi Play Console ve App Store Connect'teki **Privacy Policy** alanlarına girilir.

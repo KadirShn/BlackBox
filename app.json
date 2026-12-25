@@ -9,7 +9,14 @@
     "scheme": "blackboxinvestigator",
     "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.kadirshn.blackbox",
+      "icon": "./assets/images/icon.png",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDisplayName": "Black Box",
+        "CFBundleLocalizations": ["tr", "en"],
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.kadirshn.blackbox",
@@ -56,6 +63,7 @@
       [
         "expo-audio",
         {
+          "microphonePermission": "Black Box does not record audio and never asks for microphone access.",
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false

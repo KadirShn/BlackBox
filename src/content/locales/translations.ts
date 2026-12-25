@@ -195,8 +195,8 @@ const tr = {
     'Vaka ilerlemesi, aktif oturum ve erişilebilirlik ayarları yalnızca uygulamanın yerel SQLite veritabanında tutulur. Bu veriler dışarı aktarılmaz ve siz uygulamayı kaldırana veya uygulama verilerini temizleyene kadar cihazda kalır.',
   'privacy.contactTitle': 'İletişim',
   'privacy.contactBody':
-    'Gizlilik soruları için Google Play mağaza sayfasındaki geliştirici iletişim kanalını kullanabilirsiniz.',
-  'privacy.date': '21 Ağustos 2026',
+    'Gizlilik soruları için uygulamanın mağaza sayfasındaki geliştirici iletişim kanalını kullanabilirsiniz.',
+  'privacy.date': '25 Aralık 2026',
   'report.incorrect.puzzles': 'Raporu göndermeden önce zorunlu analizleri tamamla.',
   'report.incorrect.hypothesis':
     'Hipotez delillerle uyuşmuyor. Her reddedilen rapor bir yıldız kaybettirir.',
@@ -476,8 +476,8 @@ const en: Record<keyof typeof tr, string> = {
     'Case progress, the active session, and accessibility settings are stored only in the app’s local SQLite database. They are not transmitted and remain on the device until you uninstall the app or clear its app data.',
   'privacy.contactTitle': 'Contact',
   'privacy.contactBody':
-    'For privacy questions, use the developer contact channel shown on the Google Play store listing.',
-  'privacy.date': 'August 21, 2026',
+    'For privacy questions, use the developer contact channel shown on the app’s store listing.',
+  'privacy.date': 'December 25, 2026',
   'report.incorrect.puzzles': 'Complete the required analyses before submitting the report.',
   'report.incorrect.hypothesis':
     'The hypothesis does not match the evidence. Each rejected report costs a star.',

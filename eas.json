@@ -19,6 +19,19 @@
       "android": {
         "buildType": "app-bundle"
       }
+    },
+    "ios-simulator": {
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6851901465"
+      }
     }
   }
 }

@@ -1,6 +1,11 @@
-import { buildShareMessage, STORE_URL } from '@/features/results/shareMessage';
+import { buildShareMessage, getStoreUrl } from '@/features/results/shareMessage';
 
 describe('result share message', () => {
+  it('links to the store of the platform it runs on', () => {
+    expect(getStoreUrl('ios')).toBe('https://apps.apple.com/app/id6851901465');
+    expect(getStoreUrl('android')).toContain('id=com.kadirshn.blackbox');
+  });
+
   it('shares a story case score without the solution', () => {
     expect(
       buildShareMessage(
@@ -19,7 +24,7 @@ describe('result share message', () => {
         'Black Box · Cold Chain',
         '★★☆ · 1 hints · 0 rejected reports',
         'Can you crack it?',
-        STORE_URL,
+        getStoreUrl(),
       ].join('\n'),
     );
   });
