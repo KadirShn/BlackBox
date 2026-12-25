@@ -36,7 +36,8 @@ export default function RootLayout() {
                     headerShadowVisible: false,
                   }}
                 >
-                  <Stack.Screen name="index" options={{ headerShown: false }} />
+                  {/* iOS shows this title on the back button of the next screen. */}
+                  <Stack.Screen name="index" options={{ headerShown: false, title: 'Black Box' }} />
                   <Stack.Screen name="cases" options={{ title: t('navigation.cases') }} />
                   <Stack.Screen name="archive" options={{ title: t('navigation.archive') }} />
                   <Stack.Screen name="statistics" options={{ title: t('navigation.statistics') }} />
